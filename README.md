@@ -1,0 +1,115 @@
+# TaskBoardPro – Kanban Task Management System
+
+## 1. Project Overview
+
+TaskBoardPro is a web-based Kanban task management application designed to help users organise tasks, manage boards and collaborate with team members.
+
+Users can create boards, manage tasks, assign responsibilities and track task progress through different columns.
+
+## 2. Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- SQLite
+- Better-SQLite3
+- Socket.IO
+- JWT Authentication
+- bcrypt
+
+## 3. Main Features
+
+- User Registration and Login
+- Secure Password Hashing
+- Create, Rename and Delete Boards
+- Add, Rename, Delete and Reorder Columns
+- Create, Edit and Delete Tasks
+- Drag and Drop Tasks
+- Task Priority Management
+- Task Due Dates
+- Task Assignment
+- Board Member Management
+- Task Comments
+- Task Labels
+- Task Checklists
+- Activity Logs
+- Board Statistics
+- Search and Filters
+- Real-Time Updates using Socket.IO
+- Responsive User Interface
+
+## 4. Project Structure
+
+TaskBoardPro/
+- server/
+  - server.js
+  - database.js
+  - schema.sql
+  - seed.sql
+- public/
+  - dashboard.html
+  - board.html
+  - style.css
+  - board.css
+  - app.js
+  - board.js
+- .env
+- package.json
+- taskboardpro.db
+- README.md
+
+## 5. Installation and Setup
+
+1. Install Node.js.
+2. Open the project folder in Visual Studio Code.
+3. Open the terminal.
+4. Install project dependencies:
+
+   npm install
+
+5. Configure the environment variables in the .env file.
+6. Start the server:
+
+   npm start
+
+7. Open the application:
+
+   http://localhost:5000
+
+## 6. Database
+
+TaskBoardPro uses SQLite for storing application data.
+
+The database contains tables for:
+
+- Users
+- Boards
+- Board Members
+- Columns
+- Tasks
+- Comments
+- Task Labels
+- Checklist Items
+- Activity Logs
+
+## 7. Real-Time Collaboration
+
+TaskBoardPro uses Socket.IO to provide real-time updates.
+
+When a team member creates or updates a task, other connected members can see the changes without refreshing the page.
+
+## 8. Security
+
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected API routes.
+- Board membership and role-based access.
+- Parameterized database queries.
+
+## 9. Conclusion
+
+TaskBoardPro provides an organised and collaborative platform for managing tasks and tracking project progress.
+
+The project helped develop practical knowledge of frontend development, backend development, database management, API integration and real-time communication.

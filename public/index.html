@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskBoardPro brings projects, tasks and team collaboration together in one organised workspace.">
+  <meta name="theme-color" content="#10152b">
+  <title>TaskBoardPro — Project Management Made Clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a href="index.html" class="brand" aria-label="TaskBoardPro home">
+        <span class="brand-mark">T</span>
+        <span>TaskBoard<span class="brand-accent">Pro</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">How it works</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="login-link">Log in</a>
+        <a href="register.html" class="button button-small">Get started <span>↗</span></a>
+      </div>
+
+      <details class="mobile-navigation">
+        <summary aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </summary>
+        <nav aria-label="Mobile navigation">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#workflow">How it works</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="login.html">Log in</a>
+          <a href="register.html" class="mobile-get-started">Get started ↗</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="home">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A BETTER WAY TO MANAGE WORK</div>
+
+          <h1>Bring your work into <span>focus.</span></h1>
+
+          <p class="hero-description">
+            Plan projects, organise tasks and keep your team moving forward.
+            Everything you need to make progress, in one clear workspace.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="register.html" class="button button-primary">
+              Create your workspace <span>↗</span>
+            </a>
+            <a href="#features" class="button button-outline">
+              Explore features <span>↓</span>
+            </a>
+          </div>
+
+          <div class="hero-assurance">
+            <span class="assurance-icon">✓</span>
+            <span>Simple planning. Clear priorities. Better teamwork.</span>
+          </div>
+        </div>
+
+        <div class="hero-product">
+          <div class="product-orbit orbit-one"></div>
+          <div class="product-orbit orbit-two"></div>
+
+          <div class="product-window">
+            <div class="product-window-top">
+              <div class="window-brand">
+                <span class="window-brand-mark">T</span>
+                <span>TaskBoardPro</span>
+              </div>
+              <div class="window-controls"><i></i><i></i><i></i></div>
+            </div>
+
+            <div class="product-layout">
+              <aside class="product-sidebar">
+                <div class="sidebar-workspace">
+                  <span class="workspace-symbol">W</span>
+                  <span><b>Workspace</b><small>My projects</small></span>
+                  <span class="workspace-chevron">⌄</span>
+                </div>
+                <div class="sidebar-label">MENU</div>
+                <div class="sidebar-item sidebar-item-active"><span>▦</span> Overview</div>
+                <div class="sidebar-item"><span>▤</span> My boards</div>
+                <div class="sidebar-item"><span>◷</span> Activity</div>
+                <div class="sidebar-label sidebar-label-spaced">WORKSPACE</div>
+                <div class="sidebar-item"><span class="mini-dot mini-violet"></span> Website launch</div>
+                <div class="sidebar-item"><span class="mini-dot mini-blue"></span> Marketing plan</div>
+              </aside>
+
+              <div class="product-main">
+                <div class="product-breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div>
+                <div class="product-heading">
+                  <div>
+                    <h3>Good morning </h3>
+                    <p>Here's what's happening with your projects.</p>
+                  </div>
+                  <span class="product-avatar">K</span>
+                </div>
+
+                <div class="product-metrics">
+                  <div class="metric-card">
+                    <span>Total tasks</span>
+                    <strong>24</strong>
+                    <small><i class="metric-indicator"></i> Across your boards</small>
+                  </div>
+                  <div class="metric-card">
+                    <span>In progress</span>
+                    <strong>08</strong>
+                    <small>Currently active</small>
+                  </div>
+                  <div class="metric-card">
+                    <span>Completed</span>
+                    <strong>16</strong>
+                    <small>Marked as done</small>
+                  </div>
+                </div>
+
+                <div class="product-board-title">
+                  <div><b>Website launch</b><small>Project board preview</small></div>
+                  <span class="board-status">● Active</span>
+                </div>
+
+                <div class="mini-kanban">
+                  <div class="mini-column">
+                    <div class="mini-column-heading"><span><i class="kanban-dot dot-todo"></i> To Do</span><b>02</b></div>
+                    <div class="mini-task">
+                      <b>Plan project goals</b>
+                      <small>Project planning</small>
+                      <span class="mini-tag tag-low">Low</span>
+                    </div>
+                    <div class="mini-task">
+                      <b>Prepare content</b>
+                      <small>Content team</small>
+                      <span class="mini-tag tag-medium">Medium</span>
+                    </div>
+                  </div>
+                  <div class="mini-column">
+                    <div class="mini-column-heading"><span><i class="kanban-dot dot-progress"></i> In Progress</span><b>02</b></div>
+                    <div class="mini-task">
+                      <b>Design dashboard</b>
+                      <small>UI development</small>
+                      <span class="mini-tag tag-high">High</span>
+                    </div>
+                    <div class="mini-task">
+                      <b>Review updates</b>
+                      <small>Team review</small>
+                      <span class="mini-tag tag-low">Low</span>
+                    </div>
+                  </div>
+                  <div class="mini-column">
+                    <div class="mini-column-heading"><span><i class="kanban-dot dot-done"></i> Done</span><b>01</b></div>
+                    <div class="mini-task">
+                      <b>Project setup</b>
+                      <small>Workspace</small>
+                      <span class="mini-tag tag-done">Done</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="preview-disclaimer">Illustrative workspace preview</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-status">
+            <span class="floating-check">✓</span>
+            <span><b>Progress, made clear.</b><small>Keep every task moving.</small></span>
+          </div>
+          <div class="floating-decoration">✳</div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>ONE WORKSPACE</span><i></i><span>CONNECTED PROJECTS</span><i></i><span>VISIBLE PROGRESS</span>
+      </div>
+    </section>
+
+    <section class="features-section section-space" id="features">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-kicker">BUILT FOR PRODUCTIVITY</span>
+          <h2>Everything in place.<br><span>Nothing overlooked.</span></h2>
+          <p>Bring structure to your day with practical tools that make managing work feel simpler.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card feature-card-featured">
+            <div class="feature-icon icon-violet">▦</div>
+            <span class="feature-number">01 / ORGANISE</span>
+            <h3>Project boards</h3>
+            <p>Create dedicated boards for different projects and keep related work organised in one place.</p>
+            <div class="feature-decoration feature-board-decoration">
+              <span></span><span></span><span></span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-blue">✓</div>
+            <span class="feature-number">02 / MANAGE</span>
+            <h3>Task management</h3>
+            <p>Create and update tasks with descriptions, priorities, due dates and clear ownership.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-green">⇄</div>
+            <span class="feature-number">03 / MOVE FORWARD</span>
+            <h3>Drag and drop</h3>
+            <p>Move tasks through your workflow and see what needs attention at a glance.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-orange">♧</div>
+            <span class="feature-number">04 / COLLABORATE</span>
+            <h3>Team collaboration</h3>
+            <p>Invite members, assign tasks and work together with shared project boards.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-pink">◷</div>
+            <span class="feature-number">05 / TRACK</span>
+            <h3>Progress and activity</h3>
+            <p>Follow task statuses and activity to understand how your projects are moving.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-indigo">☷</div>
+            <span class="feature-number">06 / STAY CONNECTED</span>
+            <h3>Comments and checklists</h3>
+            <p>Keep conversations, notes and smaller action items together with each task.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section section-space" id="workflow">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-kicker">A SIMPLE WORKFLOW</span>
+          <h2>From first idea to <span>finished work.</span></h2>
+          <p>Start with a clear plan, build your workflow and keep making progress.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <div class="workflow-top"><span>01</span><div class="workflow-icon">✦</div></div>
+            <h3>Create your account</h3>
+            <p>Sign up and get access to your own organised workspace.</p>
+            <div class="workflow-line"><span></span></div>
+          </article>
+          <article class="workflow-card">
+            <div class="workflow-top"><span>02</span><div class="workflow-icon">▦</div></div>
+            <h3>Set up a project board</h3>
+            <p>Create a board, add columns and invite the people you work with.</p>
+            <div class="workflow-line"><span></span></div>
+          </article>
+          <article class="workflow-card">
+            <div class="workflow-top"><span>03</span><div class="workflow-icon">↗</div></div>
+            <h3>Make progress together</h3>
+            <p>Add tasks, track updates and move each project towards completion.</p>
+            <div class="workflow-line"><span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-space" id="about">
+      <div class="section-shell about-grid">
+        <div class="about-visual">
+          <div class="about-panel">
+            <div class="about-panel-header">
+              <div><span class="panel-overline">PROJECT SNAPSHOT</span><h3>Website launch</h3></div>
+              <span class="panel-menu">•••</span>
+            </div>
+            <div class="about-progress-heading"><span>Overall progress</span><b>75%</b></div>
+            <div class="about-progress-track"><span></span></div>
+            <div class="about-progress-foot"><span>Project checklist</span><span>3 of 4 completed</span></div>
+            <div class="about-task-list">
+              <div><span class="task-complete">✓</span><span>Define project goals</span><small>Complete</small></div>
+              <div><span class="task-complete">✓</span><span>Organise the workflow</span><small>Complete</small></div>
+              <div><span class="task-complete">✓</span><span>Assign responsibilities</span><small>Complete</small></div>
+              <div><span class="task-pending">○</span><span>Review final updates</span><small>In progress</small></div>
+            </div>
+            <div class="about-panel-footer"><span class="avatar-stack"><i>K</i><i>R</i><i>A</i></span><span>Working towards one goal</span></div>
+          </div>
+          <div class="about-orb about-orb-one"></div>
+          <div class="about-orb about-orb-two"></div>
+        </div>
+
+        <div class="about-copy">
+          <span class="section-kicker">ABOUT TASKBOARDPRO</span>
+          <h2>Work feels better when <span>everything is clear.</span></h2>
+          <p>TaskBoardPro brings project planning, task tracking and team collaboration into one focused workspace.</p>
+          <p>Whether you're managing your own to-do list or coordinating a team project, keep your tasks structured and your next steps visible.</p>
+          <a href="register.html" class="text-link">Create your workspace <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section section-space" id="faq">
+      <div class="section-shell faq-layout">
+        <div class="faq-intro">
+          <span class="section-kicker">NEED TO KNOW MORE?</span>
+          <h2>Frequently asked <span>questions.</span></h2>
+          <p>Some quick answers to help you get started with TaskBoardPro.</p>
+          <a href="register.html" class="text-link">Get started today <span>→</span></a>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary><span>What is TaskBoardPro?</span><i>+</i></summary>
+            <p>TaskBoardPro is a project and task management workspace that helps you organise boards, manage tasks and collaborate with team members.</p>
+          </details>
+          <details>
+            <summary><span>Can I create multiple project boards?</span><i>+</i></summary>
+            <p>Yes. You can create separate boards to organise different projects and workflows.</p>
+          </details>
+          <details>
+            <summary><span>Can I work with other members?</span><i>+</i></summary>
+            <p>Yes. Board owners can add members and collaborate through shared boards and assigned tasks.</p>
+          </details>
+          <details>
+            <summary><span>Can I track task progress?</span><i>+</i></summary>
+            <p>Yes. Move tasks through your board columns to see what is planned, in progress and completed.</p>
+          </details>
+          <details>
+            <summary><span>Can I add comments and checklists?</span><i>+</i></summary>
+            <p>Yes. You can add comments and checklist items to keep task discussions and smaller steps organised.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta-section">
+      <div class="cta-glow"></div>
+      <div class="cta-content">
+        <span class="cta-kicker">YOUR NEXT STEP STARTS HERE</span>
+        <h2>Make room for<br><span>your best work.</span></h2>
+        <p>Bring your projects together and give every task a clear next step.</p>
+        <a href="register.html" class="button cta-button">Create your free account <span>↗</span></a>
+        <small>Ready to get organised? Your workspace is waiting.</small>
+      </div>
+      <div class="cta-decoration cta-decoration-one"></div>
+      <div class="cta-decoration cta-decoration-two"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand-column">
+        <a href="index.html" class="brand footer-brand">
+          <span class="brand-mark">T</span>
+          <span>TaskBoard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>A clearer space for planning projects, managing tasks and making progress together.</p>
+        <span class="footer-note"><i></i> Plan clearly. Move forward.</span>
+      </div>
+
+      <div class="footer-links-column">
+        <h3>Explore</h3>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">How it works</a>
+        <a href="#about">About us</a>
+      </div>
+
+      <div class="footer-links-column">
+        <h3>Your workspace</h3>
+        <a href="register.html">Create account</a>
+        <a href="login.html">Log in</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="#faq">FAQs</a>
+      </div>
+
+      <div class="footer-cta-column">
+        <h3>Make work more organised.</h3>
+        <p>Start bringing your projects and tasks together.</p>
+        <a href="register.html" class="footer-action">Get started <span>↗</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> TaskBoardPro. All rights reserved.</span>
+      <span class="footer-bottom-message">Built for clearer, more organised work.</span>
+      <a href="#home" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your TaskBoardPro account and organise your projects.">
+  <meta name="theme-color" content="#11162b">
+  <title>Create Account | TaskBoardPro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page register-page">
+
+  <section class="auth-brand">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-mark">T</span>
+      <span>TaskBoard<span class="brand-light">Pro</span></span>
+    </a>
+
+    <div class="auth-brand-content">
+      <span class="auth-eyebrow">A BETTER WAY TO WORK</span>
+      <h1>Make space for your best work.</h1>
+      <p>Bring your ideas, projects and people together in one organised workspace.</p>
+
+      <div class="auth-benefits">
+        <div><span>✓</span> Create boards for every project</div>
+        <div><span>✓</span> Assign tasks and track progress</div>
+        <div><span>✓</span> Keep your team connected</div>
+      </div>
+
+      <div class="auth-preview register-preview">
+        <div class="preview-top">
+          <div>
+            <span class="preview-kicker">YOUR NEXT PROJECT</span>
+            <strong>Website launch</strong>
+          </div>
+          <span class="preview-status"><i></i> In progress</span>
+        </div>
+        <div class="preview-board">
+          <div class="preview-column">
+            <span class="preview-column-title">TO DO</span>
+            <div class="preview-mini-task"></div>
+            <div class="preview-mini-task short"></div>
+          </div>
+          <div class="preview-column">
+            <span class="preview-column-title">DOING</span>
+            <div class="preview-mini-task purple"></div>
+            <div class="preview-mini-task short"></div>
+          </div>
+          <div class="preview-column">
+            <span class="preview-column-title">DONE</span>
+            <div class="preview-mini-task green"></div>
+            <div class="preview-mini-task short"></div>
+          </div>
+        </div>
+        <div class="preview-team">
+          <div class="preview-avatars"><span>K</span><span>R</span><span>A</span></div>
+          <span>Your team, moving forward</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="auth-brand-footer">Your goals. Your team. One organised workspace.</p>
+    <span class="brand-orbit brand-orbit-one"></span>
+    <span class="brand-orbit brand-orbit-two"></span>
+  </section>
+
+  <main class="auth-form-section">
+    <div class="auth-form-wrapper">
+      <a href="index.html" class="mobile-brand">
+        <span class="brand-mark">T</span>
+        <span>TaskBoard<span class="brand-light">Pro</span></span>
+      </a>
+
+      <a href="index.html" class="back-home">
+        <span>←</span> Back to home
+      </a>
+
+      <div class="auth-heading">
+        <span class="auth-eyebrow">GET STARTED</span>
+        <h2>Create your account</h2>
+        <p>Just a few details to get your workspace started.</p>
+      </div>
+
+      <form id="registerForm">
+        <label for="fullName">Full name</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+          <button type="button" class="password-toggle" data-target="password">Show</button>
+        </div>
+
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password-field">
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Enter your password again"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+          <button type="button" class="password-toggle" data-target="confirmPassword">Show</button>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="auth-submit">
+          Create Account <span>→</span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="login.html">Log in</a>
+      </p>
+
+      <p class="auth-legal">Create your account to access your personal workspace.</p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    document.querySelectorAll(".password-toggle").forEach(button => {
+      button.addEventListener("click", () => {
+        const input = document.getElementById(button.dataset.target);
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        button.textContent = showing ? "Show" : "Hide";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fb">
+  <meta name="description" content="Manage your tasks, organise your team and track your progress with TaskBoardPro.">
+
+  <title>Board Workspace | TaskBoardPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+
+<body class="board-page">
+
+  <!-- Mobile sidebar overlay -->
+  <div
+    class="board-sidebar-overlay"
+    id="boardSidebarOverlay"
+    aria-hidden="true">
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="board-sidebar" id="boardSidebar">
+
+    <a href="dashboard.html" class="board-brand">
+      <span class="brand-mark">T</span>
+      <span>TaskBoard<span class="brand-highlight">Pro</span></span>
+    </a>
+
+    <p class="sidebar-section-label">WORKSPACE</p>
+
+    <nav class="board-sidebar-nav">
+
+      <a href="dashboard.html" class="board-nav-link">
+        <span>▦</span>
+        Dashboard
+      </a>
+
+      <a href="dashboard.html" class="board-nav-link active">
+        <span>▤</span>
+        My Boards
+      </a>
+
+    </nav>
+
+    <div class="board-sidebar-bottom">
+
+      <div class="sidebar-help-card">
+        <div class="help-icon">✦</div>
+        <h4>Stay organised</h4>
+        <p>Keep your tasks moving and your team connected.</p>
+      </div>
+
+      <button
+        type="button"
+        class="board-sidebar-back"
+        id="backToDashboard">
+        <span>←</span>
+        Back to Dashboard
+      </button>
+
+      <button
+        type="button"
+        class="board-sidebar-back"
+        id="logoutButton">
+        <span>↗</span>
+        Log out
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="board-main">
+
+    <!-- Top navigation -->
+    <header class="board-topbar">
+
+      <div class="board-topbar-left">
+
+        <button
+          type="button"
+          class="board-mobile-menu"
+          id="boardMobileMenu"
+          aria-label="Open navigation menu"
+          aria-controls="boardSidebar"
+          aria-expanded="false">
+          ☰
+        </button>
+
+        <div class="board-breadcrumb">
+          <a href="dashboard.html">Workspace</a>
+          <span>/</span>
+          <span class="breadcrumb-current">Board</span>
+        </div>
+
+      </div>
+
+      <div class="board-topbar-right">
+
+        <button
+          type="button"
+          class="board-icon-button"
+          id="themeToggle"
+          title="Toggle theme"
+          aria-label="Toggle theme">
+          ☾
+        </button>
+
+        <div class="board-profile">
+
+          <div class="board-profile-avatar" id="userAvatar">
+            U
+          </div>
+
+          <div class="board-profile-info">
+            <strong id="userName">Loading...</strong>
+            <span id="userEmail"></span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Board content -->
+    <section class="board-content">
+
+      <!-- Board heading -->
+      <div class="board-heading">
+
+        <div class="board-heading-main">
+
+          <div class="board-eyebrow">
+            <span class="status-dot"></span>
+            TEAM WORKSPACE
+          </div>
+
+          <h1 id="boardName">Loading board...</h1>
+
+          <p id="boardDescription">
+            Organise your team's work in one place.
+          </p>
+
+        </div>
+
+        <div class="board-heading-actions">
+
+          <button
+            type="button"
+            class="board-secondary-button"
+            id="membersButton">
+            ♧ Members
+          </button>
+
+          <button
+            type="button"
+            class="board-secondary-button"
+            id="activityButton">
+            ◷ Activity
+          </button>
+
+          <button
+            type="button"
+            class="board-secondary-button"
+            id="editBoardButton">
+            ✎ Edit Board
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Board statistics -->
+      <section
+        class="board-statistics"
+        aria-labelledby="boardStatisticsTitle">
+
+        <h2 id="boardStatisticsTitle">Board Statistics</h2>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <h3>Total Tasks</h3>
+            <p id="statTotalTasks">0</p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Completed</h3>
+            <p id="statCompletedTasks">0</p>
+          </article>
+
+          <article class="stat-card">
+            <h3>In Progress</h3>
+            <p id="statInProgressTasks">0</p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Overdue</h3>
+            <p id="statOverdueTasks">0</p>
+          </article>
+
+        </div>
+
+        <div class="column-statistics">
+
+          <h3>Tasks Per Column</h3>
+
+          <div id="columnStats" aria-live="polite">
+            <p>Loading statistics...</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Board toolbar -->
+      <div class="board-toolbar">
+
+        <div class="board-toolbar-left">
+
+          <label class="board-search-box">
+            <span>⌕</span>
+
+            <input
+              type="search"
+              id="taskSearch"
+              placeholder="Search tasks..."
+              aria-label="Search tasks">
+          </label>
+
+          <select
+            id="priorityFilter"
+            aria-label="Filter by priority">
+
+            <option value="">All Priorities</option>
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+
+          </select>
+
+          <select
+            id="assigneeFilter"
+            aria-label="Filter by assignee">
+
+            <option value="">All Assignees</option>
+            <option value="__mine__">My Tasks</option>
+
+          </select>
+
+          <select
+            id="labelFilter"
+            aria-label="Filter by label">
+
+            <option value="">All Labels</option>
+
+          </select>
+
+        </div>
+
+        <button
+          type="button"
+          class="board-primary-button add-column-button"
+          id="addColumnButton">
+          + Add Column
+        </button>
+
+      </div>
+
+      <!-- Kanban board -->
+      <div class="kanban-scroll-container">
+
+        <div class="kanban-board" id="kanbanBoard">
+
+          <section class="kanban-column">
+
+            <div class="column-header">
+
+              <div class="column-heading">
+                <span class="column-status-dot todo-dot"></span>
+                <h2>To Do</h2>
+                <span class="column-count" id="todoCount">0</span>
+              </div>
+
+            </div>
+
+            <div class="column-tasks" id="todoTasks"></div>
+
+            <button
+              type="button"
+              class="quick-add-task"
+              data-status="todo">
+              + Add a task
+            </button>
+
+          </section>
+
+          <section class="kanban-column">
+
+            <div class="column-header">
+
+              <div class="column-heading">
+                <span class="column-status-dot progress-dot"></span>
+                <h2>In Progress</h2>
+                <span class="column-count" id="inProgressCount">0</span>
+              </div>
+
+            </div>
+
+            <div class="column-tasks" id="inProgressTasks"></div>
+
+            <button
+              type="button"
+              class="quick-add-task"
+              data-status="in-progress">
+              + Add a task
+            </button>
+
+          </section>
+
+          <section class="kanban-column">
+
+            <div class="column-header">
+
+              <div class="column-heading">
+                <span class="column-status-dot done-dot"></span>
+                <h2>Done</h2>
+                <span class="column-count" id="doneCount">0</span>
+              </div>
+
+            </div>
+
+            <div class="column-tasks" id="doneTasks"></div>
+
+            <button
+              type="button"
+              class="quick-add-task"
+              data-status="done">
+              + Add a task
+            </button>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Edit board dialog -->
+  <dialog class="board-modal" id="editBoardDialog">
+
+    <div class="modal-header">
+
+      <div>
+        <span class="modal-eyebrow">BOARD SETTINGS</span>
+        <h2>Edit your board</h2>
+        <p>Update your workspace details.</p>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        id="closeEditBoard"
+        aria-label="Close dialog">
+        ×
+      </button>
+
+    </div>
+
+    <form id="editBoardForm">
+
+      <label for="editBoardName">Board name</label>
+
+      <input
+        id="editBoardName"
+        type="text"
+        maxlength="80"
+        required>
+
+      <label for="editBoardDescription">Description</label>
+
+      <textarea
+        id="editBoardDescription"
+        rows="3"
+        placeholder="Describe your board..."></textarea>
+
+      <p class="form-message" id="editBoardMessage"></p>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="modal-cancel"
+          id="cancelEditBoard">
+          Cancel
+        </button>
+
+        <button type="submit" class="modal-submit">
+          Save Changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <!-- Task dialog -->
+  <dialog class="board-modal task-modal" id="taskDialog">
+
+    <div class="modal-header">
+
+      <div>
+        <span class="modal-eyebrow">TASK MANAGEMENT</span>
+        <h2 id="taskModalTitle">Create New Task</h2>
+        <p>Plan the details and keep your work moving.</p>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        id="closeTaskModal"
+        aria-label="Close dialog">
+        ×
+      </button>
+
+    </div>
+
+    <form id="taskForm">
+
+      <input type="hidden" id="taskId">
+
+      <label for="taskTitle">Task title *</label>
+
+      <input
+        type="text"
+        id="taskTitle"
+        maxlength="150"
+        placeholder="What needs to be done?"
+        required>
+
+      <label for="taskDescription">Description</label>
+
+      <textarea
+        id="taskDescription"
+        rows="3"
+        placeholder="Add some details..."></textarea>
+
+      <div class="form-grid-two">
+
+        <div>
+
+          <label for="taskPriority">Priority</label>
+
+          <select id="taskPriority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+
+        </div>
+
+        <div>
+
+          <label for="taskDueDate">Due date</label>
+
+          <input type="date" id="taskDueDate">
+
+        </div>
+
+      </div>
+
+      <label for="taskAssignee">Assign to</label>
+
+      <select id="taskAssignee">
+        <option value="">Unassigned</option>
+      </select>
+
+      <label for="taskLabels">Labels</label>
+
+      <input
+        type="text"
+        id="taskLabels"
+        placeholder="Design, Urgent, Research">
+
+      <p class="form-message" id="taskMessage"></p>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="modal-cancel"
+          id="cancelTask">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="modal-submit"
+          id="saveTaskButton">
+          Create Task
+        </button>
+
+      </div>
+
+    </form>
+
+    <!-- Task checklist -->
+    <section
+      class="task-checklist-section"
+      id="taskChecklistSection">
+
+      <div class="task-section-heading">
+        <h3>✓ Checklist</h3>
+        <span id="checklistProgressText">0/0 completed</span>
+      </div>
+
+      <div class="checklist-progress">
+        <div id="checklistProgressFill"></div>
+      </div>
+
+      <div class="checklist-add-row">
+
+        <input
+          type="text"
+          id="checklistInput"
+          placeholder="Add a checklist item...">
+
+        <button type="button" id="addChecklistItem">
+          Add
+        </button>
+
+      </div>
+
+      <div id="taskChecklist"></div>
+
+    </section>
+
+    <!-- Task comments -->
+    <section
+      class="task-comments-section"
+      id="taskCommentsSection"
+      style="display:none">
+
+      <div class="task-section-heading">
+        <h3>Comments</h3>
+      </div>
+
+      <div id="taskComments"></div>
+
+      <form id="commentForm">
+
+        <textarea
+          id="commentInput"
+          rows="2"
+          placeholder="Write a comment..."></textarea>
+
+        <button type="submit" class="modal-submit">
+          Post Comment
+        </button>
+
+      </form>
+
+    </section>
+
+  </dialog>
+
+  <!-- Members dialog -->
+  <dialog class="board-modal side-modal" id="membersDialog">
+
+    <div class="modal-header">
+
+      <div>
+        <span class="modal-eyebrow">YOUR TEAM</span>
+        <h2>Board members</h2>
+        <p>Manage people who can access this board.</p>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        id="closeMembers"
+        aria-label="Close dialog">
+        ×
+      </button>
+
+    </div>
+
+    <div class="members-list" id="membersList"></div>
+
+    <form id="addMemberForm" class="add-member-form">
+
+      <label for="memberEmail">Invite a member by email</label>
+
+      <input
+        type="email"
+        id="memberEmail"
+        placeholder="name@example.com"
+        required>
+
+      <p class="form-message" id="memberMessage"></p>
+
+      <button type="submit" class="modal-submit">
+        + Add Member
+      </button>
+
+    </form>
+
+  </dialog>
+
+  <!-- Activity dialog -->
+  <dialog class="board-modal side-modal" id="activityDialog">
+
+    <div class="modal-header">
+
+      <div>
+        <span class="modal-eyebrow">BOARD HISTORY</span>
+        <h2>Recent activity</h2>
+        <p>See what's happening in your workspace.</p>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        id="closeActivity"
+        aria-label="Close dialog">
+        ×
+      </button>
+
+    </div>
+
+    <div class="activity-list" id="activityList"></div>
+
+    <div class="activity-modal-footer">
+
+      <button
+        type="button"
+        class="modal-cancel"
+        id="clearActivityButton">
+        Clear Activity
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- Add column dialog -->
+  <dialog class="board-modal" id="columnDialog">
+
+    <div class="modal-header">
+
+      <div>
+        <span class="modal-eyebrow">WORKFLOW</span>
+        <h2>Add a column</h2>
+        <p>Create a new stage for your tasks.</p>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        id="closeColumnModal"
+        aria-label="Close dialog">
+        ×
+      </button>
+
+    </div>
+
+    <form id="columnForm">
+
+      <label for="columnName">Column name</label>
+
+      <input
+        type="text"
+        id="columnName"
+        maxlength="50"
+        placeholder="e.g. Review"
+        required>
+
+      <p class="form-message" id="columnMessage"></p>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="modal-cancel"
+          id="cancelColumn">
+          Cancel
+        </button>
+
+        <button type="submit" class="modal-submit">
+          Create Column
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <!-- JavaScript: Keep this order -->
+  <script src="app.js" defer></script>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="board.js?v=13" defer></script>
+
+</body>
+</html>

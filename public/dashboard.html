@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your projects and tasks with TaskBoardPro.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Dashboard | TaskBoardPro</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+    <aside class="new-sidebar" id="sidebar">
+      <a href="index.html" class="dashboard-brand">
+        <span class="brand-mark">T</span>
+        <span>TaskBoard<span class="brand-highlight">Pro</span></span>
+      </a>
+
+      <div class="sidebar-section-label">WORKSPACE</div>
+
+      <nav class="sidebar-navigation">
+        <a href="dashboard.html" class="sidebar-link active">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#boardsSection" class="sidebar-link">
+          <span class="nav-icon">▤</span>
+          <span>My Boards</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">✦</div>
+          <strong>Stay organised!</strong>
+          <p>Small steps every day lead to big achievements.</p>
+        </div>
+
+        <button type="button" id="logoutButton" class="logout-button">
+          <span>↪</span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="dashboard-main">
+
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-button" id="mobileMenuButton"
+            aria-label="Open menu" aria-expanded="false">☰</button>
+
+          <div>
+            <span class="topbar-breadcrumb">Workspace /</span>
+            <strong>Dashboard</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="themeToggle" class="theme-toggle"
+            aria-label="Toggle theme">🌙</button>
+
+          <div class="profile-summary">
+            <div class="profile-avatar" id="userAvatar">U</div>
+            <div class="profile-details">
+              <strong id="userName">User</strong>
+              <span id="userEmail">user@example.com</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <section class="welcome-section">
+          <div class="welcome-copy">
+            <span class="section-eyebrow">YOUR WORKSPACE</span>
+            <h1>Welcome back, <span id="welcomeName">there</span>! <span class="welcome-wave">✦</span></h1>
+            <p>Here's what's happening with your projects today.</p>
+          </div>
+
+          <button type="button" id="createBoardButton" class="primary-button">
+            <span>＋</span> Create new board
+          </button>
+        </section>
+
+        <section class="stats-grid" aria-label="Workspace statistics">
+
+          <article class="stat-card stat-purple">
+            <div class="stat-card-top">
+              <span class="stat-label">Total Boards</span>
+              <span class="stat-icon">▤</span>
+            </div>
+            <strong class="stat-number" id="totalBoards">0</strong>
+            <span class="stat-description">Your project workspaces</span>
+          </article>
+
+          <article class="stat-card stat-blue">
+            <div class="stat-card-top">
+              <span class="stat-label">Total Tasks</span>
+              <span class="stat-icon">☷</span>
+            </div>
+            <strong class="stat-number" id="totalTasks">0</strong>
+            <span class="stat-description">Tasks across your boards</span>
+          </article>
+
+          <article class="stat-card stat-orange">
+            <div class="stat-card-top">
+              <span class="stat-label">In Progress</span>
+              <span class="stat-icon">◷</span>
+            </div>
+            <strong class="stat-number" id="inProgressTasks">0</strong>
+            <span class="stat-description">Tasks currently underway</span>
+          </article>
+
+          <article class="stat-card stat-green">
+            <div class="stat-card-top">
+              <span class="stat-label">Completed</span>
+              <span class="stat-icon">✓</span>
+            </div>
+            <strong class="stat-number" id="completedTasks">0</strong>
+            <span class="stat-description">Tasks you've finished</span>
+          </article>
+
+        </section>
+
+        <section class="boards-section" id="boardsSection">
+
+          <div class="boards-heading">
+            <div>
+              <span class="section-eyebrow">YOUR PROJECTS</span>
+              <h2>My Boards</h2>
+              <p>All your projects, organised in one place.</p>
+            </div>
+
+            <button type="button" id="emptyCreateButton" class="secondary-button">
+              ＋ New board
+            </button>
+          </div>
+
+          <div class="boards-toolbar">
+            <div class="board-search-wrapper">
+              <span class="search-icon">⌕</span>
+              <input type="search" id="boardSearch"
+                placeholder="Search your boards..." aria-label="Search boards">
+            </div>
+
+            <span class="board-count" id="boardCount">0 boards</span>
+          </div>
+
+          <div class="boards-grid" id="boardsGrid"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-state-icon">▤</div>
+            <h3>No boards yet</h3>
+            <p>Create your first board and start organising your work.</p>
+            <button type="button" id="emptyStateCreateButton" class="primary-button">
+              ＋ Create your first board
+            </button>
+          </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>© 2026 TaskBoardPro</span>
+          <span>Plan clearly. Work together. Make progress.</span>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <dialog id="createBoardDialog" class="create-board-dialog">
+    <div class="dialog-header">
+      <div>
+        <span class="section-eyebrow">NEW WORKSPACE</span>
+        <h2>Create a board</h2>
+        <p>Give your project a name to get started.</p>
+      </div>
+
+      <button type="button" id="closeCreateBoard" class="dialog-close"
+        aria-label="Close dialog">×</button>
+    </div>
+
+    <form id="createBoardForm">
+      <label for="boardName">Board name</label>
+      <input type="text" id="boardName" name="boardName"
+        placeholder="e.g. Website Development" maxlength="100" required>
+
+      <label for="boardDescriptionInput">Description <span>(optional)</span></label>
+      <textarea id="boardDescriptionInput" name="description"
+        placeholder="What is this project about?" rows="3"></textarea>
+
+      <div id="boardMessage" class="board-message" role="status"
+        aria-live="polite"></div>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancelCreateBoard" class="secondary-button">
+          Cancel
+        </button>
+        <button type="submit" class="primary-button">
+          Create board →
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
