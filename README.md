@@ -40,7 +40,24 @@ Users can create boards, manage tasks, assign responsibilities and track task pr
 - Real-Time Updates using Socket.IO
 - Responsive User Interface
 
-## 4. Project Structure
+## 4. Project Screenshots
+
+### Homepage
+![TaskBoardPro Homepage](homepage.png)
+
+### Dashboard
+![TaskBoardPro Dashboard](dashboard.png)
+
+### Task Board
+![TaskBoardPro Task Board](taskboard.png)
+
+### Login Page
+![TaskBoardPro Login](login.png)
+
+### Register Page
+![TaskBoardPro Register](register.png)
+
+## 5. Project Structure
 
 TaskBoardPro/
 - server/
@@ -55,12 +72,15 @@ TaskBoardPro/
   - board.css
   - app.js
   - board.js
-- .env
+- homepage.png
+- dashboard.png
+- taskboard.png
+- login.png
+- register.png
 - package.json
-- taskboardpro.db
 - README.md
 
-## 5. Installation and Setup
+## 6. Installation and Setup
 
 1. Install Node.js.
 2. Open the project folder in Visual Studio Code.
@@ -78,7 +98,7 @@ TaskBoardPro/
 
    http://localhost:5000
 
-## 6. Database
+## 7. Database
 
 TaskBoardPro uses SQLite for storing application data.
 
@@ -94,13 +114,13 @@ The database contains tables for:
 - Checklist Items
 - Activity Logs
 
-## 7. Real-Time Collaboration
+## 8. Real-Time Collaboration
 
 TaskBoardPro uses Socket.IO to provide real-time updates.
 
 When a team member creates or updates a task, other connected members can see the changes without refreshing the page.
 
-## 8. Security
+## 9. Security
 
 - Password hashing using bcrypt.
 - JWT-based authentication.
@@ -108,7 +128,7 @@ When a team member creates or updates a task, other connected members can see th
 - Board membership and role-based access.
 - Parameterized database queries.
 
-## 9. Conclusion
+## 10. Conclusion
 
 TaskBoardPro provides an organised and collaborative platform for managing tasks and tracking project progress.
 
