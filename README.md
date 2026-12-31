@@ -58,7 +58,6 @@ Users can create boards, manage tasks, assign responsibilities and track task pr
 ![TaskBoardPro Register](register.png)
 
 ## 5. Project Structure
-
 TaskBoardPro/
 - server/
   - server.js
@@ -72,6 +71,8 @@ TaskBoardPro/
   - board.css
   - app.js
   - board.js
+- tests/
+  - api.test.js
 - homepage.png
 - dashboard.png
 - taskboard.png
@@ -81,6 +82,7 @@ TaskBoardPro/
 - API_DOCUMENTATION.md
 - TASK_ORDERING_APPROACH.md
 - package.json
+- package-lock.json
 - README.md
 
 ## 6. Installation and Setup
@@ -141,3 +143,30 @@ When a team member creates or updates a task, other connected members can see th
 TaskBoardPro provides an organised and collaborative platform for managing tasks and tracking project progress.
 
 The project helped develop practical knowledge of frontend development, backend development, database management, API integration and real-time communication.
+
+## 11. API Testing
+
+TaskBoardPro uses Jest and Supertest for API testing.
+
+### Testing Tools
+- Jest
+- Supertest
+
+### Run API Tests
+
+Install dependencies:
+
+npm install
+
+Run tests:
+
+npm test
+
+### Test Coverage
+
+- GET /api/health – Checks whether the server is running and the database is connected.
+
+### Test Results
+
+- Test Suites: 1 passed
+- Tests: 1 passed
