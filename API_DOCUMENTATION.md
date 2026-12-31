@@ -121,36 +121,21 @@ Creates a new board, assigns the logged-in user as owner and creates default col
 - Authentication: Board Owner
 - Description: Deletes a board.
 
-## 6. Board Member APIs
+## 6. Activity Log APIs
 
-### 6.1 Get Board Members
+### 6.1 Get Board Activities
 
 - Method: GET
-- Endpoint: `/api/boards/:id/members`
+- Endpoint: `/api/boards/:id/activities`
 - Authentication: Board Member
-- Description: Retrieves members of a board.
+- Description: Retrieves the latest 100 activity records for a board.
 
-### 6.2 Add Board Member
-
-- Method: POST
-- Endpoint: `/api/boards/:id/members`
-- Authentication: Board Owner
-
-Request Body:
-
-    {
-      "email": "member@example.com"
-    }
-
-Description:
-Adds an existing registered user to the board.
-
-### 6.3 Remove Board Member
+### 6.2 Clear Board Activities
 
 - Method: DELETE
-- Endpoint: `/api/boards/:id/members/:userId`
+- Endpoint: `/api/boards/:id/activities`
 - Authentication: Board Owner
-- Description: Removes a member from the board. The board owner cannot be removed.
+- Description: Deletes all activity records for a board.
 
 ## 7. Column APIs
 
