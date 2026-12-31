@@ -1,3 +1,4 @@
+
 # TaskBoardPro – Kanban Task Management System
 
 ## 1. Project Overview
@@ -58,6 +59,8 @@ Users can create boards, manage tasks, assign responsibilities and track task pr
 ![TaskBoardPro Register](register.png)
 
 ## 5. Project Structure
+
+```text
 TaskBoardPro/
 ├── server/
 │   ├── server.js
@@ -85,6 +88,7 @@ TaskBoardPro/
 ├── package.json
 ├── package-lock.json
 └── README.md
+```
 
 ## 6. Installation and Setup
 
@@ -93,22 +97,29 @@ TaskBoardPro/
 3. Open the terminal.
 4. Install project dependencies:
 
-   npm install
+```bash
+npm install
+```
 
-5. Configure the environment variables in the .env file.
-
+5. Configure the environment variables in the `.env` file.
 6. Start the server:
 
-   npm start
+```bash
+npm start
+```
 
 7. To insert demo data into a fresh database, run:
 
-   node server/seed.js
+```bash
+node server/seed.js
+```
 
 8. Open the application:
 
-   http://localhost:5000
-   
+```text
+http://localhost:5000
+```
+
 ## 7. Database
 
 TaskBoardPro uses SQLite with Better-SQLite3 for storing application data.
@@ -134,15 +145,13 @@ The database contains the following tables:
 
 ### Demo Login Credentials
 
-Owner:
-- Email: owner@example.com
-- Password: Demo@12345
+**Owner**
+- Email: `owner@example.com`
+- Password: `Demo@12345`
 
-Member:
-- Email: member@example.com
-- Password: Demo@12345
-
-
+**Member**
+- Email: `member@example.com`
+- Password: `Demo@12345`
 
 ## 8. Real-Time Collaboration
 
@@ -169,6 +178,7 @@ The project helped develop practical knowledge of frontend development, backend 
 TaskBoardPro uses Jest and Supertest for automated API testing.
 
 ### Testing Tools
+
 - Jest – JavaScript testing framework.
 - Supertest – HTTP assertion library for testing API endpoints.
 
