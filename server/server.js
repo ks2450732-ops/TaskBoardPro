@@ -2135,10 +2135,18 @@ app.get(
 // START SERVER
 // ==========================================
 
-server.listen(PORT, "0.0.0.0", () => {
-  console.log("----------------------------------");
-  console.log("TaskBoardPro Server Started!");
-  console.log(`Local: http://localhost:${PORT}`);
-  console.log(`Network: http://10.70.131.125:${PORT}`);
-  console.log("----------------------------------");
-});
+if (require.main === module) {
+  server.listen(PORT, "0.0.0.0", () => {
+    console.log("----------------------------------");
+    console.log("TaskBoardPro Server Started!");
+    console.log(`Local: http://localhost:${PORT}`);
+    console.log(`Network: http://10.70.131.125:${PORT}`);
+    console.log("----------------------------------");
+  });
+}
+
+// ==========================================
+// EXPORT APP FOR API TESTING
+// ==========================================
+
+module.exports = { app, server };
