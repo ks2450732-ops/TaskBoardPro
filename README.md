@@ -59,31 +59,32 @@ Users can create boards, manage tasks, assign responsibilities and track task pr
 
 ## 5. Project Structure
 TaskBoardPro/
-- server/
-  - server.js
-  - database.js
-  - schema.sql
-  - seed.js
-- public/
-  - dashboard.html
-  - board.html
-  - style.css
-  - board.css
-  - app.js
-  - board.js
-- tests/
-  - api.test.js
-- homepage.png
-- dashboard.png
-- taskboard.png
-- login.png
-- register.png
-- TaskBoardPro_ER_Diagram.png
-- API_DOCUMENTATION.md
-- TASK_ORDERING_APPROACH.md
-- package.json
-- package-lock.json
-- README.md
+├── server/
+│   ├── server.js
+│   ├── database.js
+│   ├── schema.sql
+│   ├── seed.js
+│   └── seed.sql
+├── public/
+│   ├── dashboard.html
+│   ├── board.html
+│   ├── style.css
+│   ├── board.css
+│   ├── app.js
+│   └── board.js
+├── tests/
+│   └── api.test.js
+├── homepage.png
+├── dashboard.png
+├── taskboard.png
+├── login.png
+├── register.png
+├── TaskBoardPro_ER_Diagram.png
+├── API_DOCUMENTATION.md
+├── TASK_ORDERING_APPROACH.md
+├── package.json
+├── package-lock.json
+└── README.md
 
 ## 6. Installation and Setup
 
@@ -110,9 +111,16 @@ TaskBoardPro/
    
 ## 7. Database
 
-TaskBoardPro uses SQLite for storing application data.
+TaskBoardPro uses SQLite with Better-SQLite3 for storing application data.
 
-The database contains tables for:
+The database schema is defined in `server/schema.sql`.
+
+The project includes two seed files:
+
+- `server/seed.js` – Inserts demo users, a sample board, columns and tasks using JavaScript.
+- `server/seed.sql` – Contains SQL statements for inserting demo users, a sample board, board members, columns and 8 sample tasks.
+
+The database contains the following tables:
 
 - Users
 - Boards
@@ -123,6 +131,18 @@ The database contains tables for:
 - Task Labels
 - Checklist Items
 - Activity Logs
+
+### Demo Login Credentials
+
+Owner:
+- Email: owner@example.com
+- Password: Demo@12345
+
+Member:
+- Email: member@example.com
+- Password: Demo@12345
+
+
 
 ## 8. Real-Time Collaboration
 
