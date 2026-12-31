@@ -64,7 +64,7 @@ TaskBoardPro/
   - server.js
   - database.js
   - schema.sql
-  - seed.sql
+  - seed.js
 - public/
   - dashboard.html
   - board.html
@@ -77,6 +77,9 @@ TaskBoardPro/
 - taskboard.png
 - login.png
 - register.png
+- TaskBoardPro_ER_Diagram.png
+- API_DOCUMENTATION.md
+- TASK_ORDERING_APPROACH.md
 - package.json
 - README.md
 
@@ -90,14 +93,19 @@ TaskBoardPro/
    npm install
 
 5. Configure the environment variables in the .env file.
+
 6. Start the server:
 
    npm start
 
-7. Open the application:
+7. To insert demo data into a fresh database, run:
+
+   node server/seed.js
+
+8. Open the application:
 
    http://localhost:5000
-
+   
 ## 7. Database
 
 TaskBoardPro uses SQLite for storing application data.
