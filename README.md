@@ -146,27 +146,42 @@ The project helped develop practical knowledge of frontend development, backend 
 
 ## 11. API Testing
 
-TaskBoardPro uses Jest and Supertest for API testing.
+TaskBoardPro uses Jest and Supertest for automated API testing.
 
 ### Testing Tools
-- Jest
-- Supertest
+- Jest – JavaScript testing framework.
+- Supertest – HTTP assertion library for testing API endpoints.
 
 ### Run API Tests
 
 Install dependencies:
 
+```bash
 npm install
+```
 
 Run tests:
 
+```bash
 npm test
+```
 
 ### Test Coverage
 
-- GET /api/health – Checks whether the server is running and the database is connected.
+The following API endpoints are tested:
+
+- `GET /api/health` – Checks server status and database connection.
+- `POST /api/register` – Tests new user registration.
+- `POST /api/login` – Tests user authentication.
+- `GET /api/me` – Tests authenticated user details.
+- `POST /api/boards` – Tests board creation.
+- `GET /api/boards/:id` – Tests retrieving board details.
+- `GET /api/boards/:id/columns` – Tests retrieving board columns.
+- `POST /api/boards/:id/tasks` – Tests task creation.
 
 ### Test Results
 
 - Test Suites: 1 passed
-- Tests: 1 passed
+- Tests: 8 passed
+- Failed Tests: 0
+- Testing Status: Successful
