@@ -19,7 +19,7 @@ TaskBoardPro uses JWT (JSON Web Token) authentication.
 For protected API requests, include the following headers:
 
 ```http
-Authorization: Bearer &lt;token&gt;
+Authorization: Bearer <token>
 Content-Type: application/json
 ```
 
@@ -236,7 +236,14 @@ The Register and Login endpoints generate an authentication token.
 - **Authentication:** Board Member
 - **Description:** Retrieves tasks belonging to a board, including assignee, column and label information.
 
-### 9.2 Create Task
+### 9.2 Get Single Task
+
+- **Method:** GET
+- **Endpoint:** `/api/tasks/:id`
+- **Authentication:** Board Member
+- **Description:** Retrieves details of a particular task, including assignee name, creator name, column name and task labels.
+
+### 9.3 Create Task
 
 - **Method:** POST
 - **Endpoint:** `/api/boards/:id/tasks`
@@ -258,21 +265,21 @@ The Register and Login endpoints generate an authentication token.
 
 **Description:** Creates a task with its title, description, priority, due date, assignee and labels.
 
-### 9.3 Update Task
+### 9.4 Update Task
 
 - **Method:** PUT
 - **Endpoint:** `/api/tasks/:id`
 - **Authentication:** Board Member
 - **Description:** Updates task details such as title, description, priority, due date, assignee and labels.
 
-### 9.4 Delete Task
+### 9.5 Delete Task
 
 - **Method:** DELETE
 - **Endpoint:** `/api/tasks/:id`
 - **Authentication:** Board Owner
 - **Description:** Deletes a task.
 
-### 9.5 Move Task
+### 9.6 Move Task
 
 - **Method:** PATCH
 - **Endpoint:** `/api/tasks/:id/move`

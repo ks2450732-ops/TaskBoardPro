@@ -6,6 +6,7 @@ describe("TaskBoardPro API", () => {
   let token;
   let boardId;
   let columnId;
+  let taskId;
 
   const testUser = {
     name: "API Test User",
@@ -113,5 +114,18 @@ describe("TaskBoardPro API", () => {
 
     expect(response.statusCode).toBe(201);
     expect(response.body.task.title).toBe("API Test Task");
+
+    taskId = response.body.task.id;
+  });
+
+  test("GET /api/tasks/:id retrieves a single task", async () => {
+    const response = await request(app)
+      .get(`/api/tasks/${taskId}`)
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.task.id).toBe(taskId);
+    expect(response.body.task.title).toBe("API Test Task");
+    expect(response.body.task.labels).toContain("Testing");
   });
 });

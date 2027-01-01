@@ -1229,6 +1229,58 @@ app.patch(
 // TASK ROUTES
 // ==========================================
 
+// GET SINGLE TASK
+
+app.get(
+  "/api/tasks/:id",
+  authenticateToken,
+  (req, res) => {
+    try {
+      const taskId = validId(req.params.id);
+
+      if (!taskId) {
+        return res.status(400).json({
+          message: "Invalid task ID."
+        });
+      }
+
+      const task = db.prepare(`
+        SELECT
+          t.*,
+          u.name AS assignee_name,
+          creator.name AS creator_name,
+          c.name AS column_name
+        FROM tasks t
+        LEFT JOIN users u ON u.id = t.assignee_id
+        LEFT JOIN users creator ON creator.id = t.created_by
+        LEFT JOIN "columns" c ON c.id = t.column_id
+        JOIN board_members bm ON bm.board_id = t.board_id
+        WHERE t.id = ? AND bm.user_id = ?
+      `).get(taskId, req.user.userId);
+
+      if (!task) {
+        return res.status(404).json({
+          message: "Task not found."
+        });
+      }
+
+      res.json({
+        task: {
+          ...task,
+          labels: getTaskLabels(taskId)
+        }
+      });
+
+    } catch (error) {
+      console.error("Get single task error:", error);
+
+      res.status(500).json({
+        message: "Could not load task."
+      });
+    }
+  }
+);
+
 // GET ALL TASKS
 
 app.get(
@@ -1628,25 +1680,72 @@ app.patch(
         });
       }
 
-      const position = Number.isInteger(Number(body.position)) &&
-        Number(body.position) >= 0
-        ? Number(body.position)
-        : db.prepare(`
-            SELECT COALESCE(MAX(position), -1) + 1 AS nextPosition
-            FROM tasks
-            WHERE column_id = ?
-          `).get(columnId).nextPosition;
+      const requestedPosition = Number(body.position);
+
+      const hasPosition =
+        body.position !== undefined &&
+        Number.isInteger(requestedPosition) &&
+        requestedPosition >= 0;
 
       const status = resolveTaskStatus(column.name);
 
-      db.prepare(`
-        UPDATE tasks
-        SET column_id = ?,
-            position = ?,
-            status = ?,
-            updated_at = CURRENT_TIMESTAMP
-        WHERE id = ?
-      `).run(columnId, position, status, taskId);
+      const moveTaskTransaction = db.transaction(() => {
+        const sourceColumnId = task.column_id;
+
+        const sourceTasks = db.prepare(`
+          SELECT id
+          FROM tasks
+          WHERE column_id = ? AND id != ?
+          ORDER BY position ASC, id ASC
+        `).all(sourceColumnId, taskId);
+
+        const destinationTasks =
+          sourceColumnId === columnId
+            ? sourceTasks
+            : db.prepare(`
+                SELECT id
+                FROM tasks
+                WHERE column_id = ? AND id != ?
+                ORDER BY position ASC, id ASC
+              `).all(columnId, taskId);
+
+        const destinationIds = destinationTasks.map(item => item.id);
+
+        const targetPosition = hasPosition
+          ? Math.min(requestedPosition, destinationIds.length)
+          : destinationIds.length;
+
+        destinationIds.splice(targetPosition, 0, taskId);
+
+        const updatePosition = db.prepare(`
+          UPDATE tasks
+          SET position = ?
+          WHERE id = ?
+        `);
+
+        if (sourceColumnId !== columnId) {
+          sourceTasks.forEach((item, index) => {
+            updatePosition.run(index, item.id);
+          });
+        }
+
+        destinationIds.forEach((id, index) => {
+          if (id === taskId) {
+            db.prepare(`
+              UPDATE tasks
+              SET column_id = ?,
+                  position = ?,
+                  status = ?,
+                  updated_at = CURRENT_TIMESTAMP
+              WHERE id = ?
+            `).run(columnId, index, status, taskId);
+          } else {
+            updatePosition.run(index, id);
+          }
+        });
+      });
+
+      moveTaskTransaction();
 
       logActivity(
         task.board_id,
