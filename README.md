@@ -1,4 +1,3 @@
-
 # TaskBoardPro – Kanban Task Management System
 
 ## 1. Project Overview
@@ -20,7 +19,20 @@ Users can create boards, manage tasks, assign responsibilities and track task pr
 - JWT Authentication
 - bcrypt
 
-## 3. Main Features
+## 3. Approach Used
+
+TaskBoardPro follows a client-server architecture.
+
+- **Frontend:** HTML, CSS and JavaScript are used to create the user interface.
+- **Backend:** Node.js and Express.js handle server-side logic and API requests.
+- **Database:** SQLite with Better-SQLite3 is used to store application data.
+- **API Communication:** The frontend communicates with the backend through REST APIs using HTTP requests and JSON.
+- **Authentication:** JWT is used for authentication and bcrypt is used for password hashing.
+- **Task Ordering:** Integer-based task positions are maintained and updated using database transactions when tasks are reordered or moved between columns.
+
+For more details, refer to `TASK_ORDERING_APPROACH.md`.
+
+## 4. Features Covered
 
 - User Registration and Login
 - Secure Password Hashing
@@ -40,8 +52,9 @@ Users can create boards, manage tasks, assign responsibilities and track task pr
 - Search and Filters
 - Real-Time Updates using Socket.IO
 - Responsive User Interface
+- Dark Mode
 
-## 4. Project Screenshots
+## 5. Project Screenshots
 
 ### Homepage
 ![TaskBoardPro Homepage](homepage.png)
@@ -58,7 +71,7 @@ Users can create boards, manage tasks, assign responsibilities and track task pr
 ### Register Page
 ![TaskBoardPro Register](register.png)
 
-## 5. Project Structure
+## 6. Project Structure
 
 ```text
 TaskBoardPro/
@@ -90,37 +103,56 @@ TaskBoardPro/
 └── README.md
 ```
 
-## 6. Installation and Setup
+## 7. How to Run This Project?
 
-1. Install Node.js.
-2. Open the project folder in Visual Studio Code.
-3. Open the terminal.
-4. Install project dependencies:
+### Prerequisites
+
+- Node.js installed
+- Visual Studio Code
+- npm
+
+### Installation and Setup
+
+1. Open the TaskBoardPro project folder in Visual Studio Code.
+2. Open the terminal.
+3. Install project dependencies:
 
 ```bash
 npm install
 ```
 
-5. Configure the environment variables in the `.env` file.
-6. Start the server:
+4. Configure the environment variables in the `.env` file.
+5. Start the server:
 
 ```bash
 npm start
 ```
 
-7. To insert demo data into a fresh database, run:
+6. To insert demo data into a fresh database, run:
 
 ```bash
 node server/seed.js
 ```
 
-8. Open the application:
+7. Open the application in your browser:
 
 ```text
 http://localhost:5000
 ```
 
-## 7. Database
+### Demo Login Credentials
+
+**Owner**
+
+- Email: `owner@example.com`
+- Password: `Demo@12345`
+
+**Member**
+
+- Email: `member@example.com`
+- Password: `Demo@12345`
+
+## 8. Database
 
 TaskBoardPro uses SQLite with Better-SQLite3 for storing application data.
 
@@ -143,35 +175,19 @@ The database contains the following tables:
 - Checklist Items
 - Activity Logs
 
-### Demo Login Credentials
-
-**Owner**
-- Email: `owner@example.com`
-- Password: `Demo@12345`
-
-**Member**
-- Email: `member@example.com`
-- Password: `Demo@12345`
-
-## 8. Real-Time Collaboration
+## 9. Real-Time Collaboration
 
 TaskBoardPro uses Socket.IO to provide real-time updates.
 
 When a team member creates or updates a task, other connected members can see the changes without refreshing the page.
 
-## 9. Security
+## 10. Security
 
 - Password hashing using bcrypt.
 - JWT-based authentication.
 - Protected API routes.
 - Board membership and role-based access.
 - Parameterized database queries.
-
-## 10. Conclusion
-
-TaskBoardPro provides an organised and collaborative platform for managing tasks and tracking project progress.
-
-The project helped develop practical knowledge of frontend development, backend development, database management, API integration and real-time communication.
 
 ## 11. API Testing
 
@@ -212,6 +228,12 @@ The following API endpoints are tested:
 ### Test Results
 
 - Test Suites: 1 passed
-- Tests: 8 passed
+- Tests: 9 passed
 - Failed Tests: 0
 - Testing Status: Successful
+
+## 12. Conclusion
+
+TaskBoardPro provides an organised and collaborative platform for managing tasks and tracking project progress.
+
+The project helped develop practical knowledge of frontend development, backend development, database management, API integration and real-time communication.
