@@ -62,7 +62,7 @@ The application uses the following API for moving tasks:
 - Method: PATCH
 - Endpoint: `/api/tasks/:id/move`
 
-The API updates the task's column and position in the database.
+The API updates the task's column, position and status in the database. If a destination position is not provided, the task is placed at the end of the destination column.
 
 ## 7. Real-Time Updates
 
