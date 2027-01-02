@@ -2,37 +2,31 @@
 
 ## 1. Project Overview
 
-TaskBoardPro is a web-based Kanban task management application designed to help users organise tasks, manage boards and collaborate with team members.
+TaskBoardPro is a web-based Kanban task management application designed to help users organise tasks, manage boards, and collaborate with team members.
 
-Users can create boards, manage tasks, assign responsibilities and track task progress through different columns.
+Users can create boards, manage tasks, assign responsibilities, and track task progress through different columns.
 
 ## 2. Technologies Used
 
-- HTML
-- CSS
-- JavaScript
-- Node.js
-- Express.js
-- SQLite
-- Better-SQLite3
-- Socket.IO
-- JWT Authentication
-- bcrypt
+**Frontend:**
+- HTML5 – Page structure
+- CSS3 – Styling and responsive design
+- JavaScript – Frontend functionality and API integration
 
-## 3. Approach Used
+**Backend:**
+- Node.js – JavaScript runtime
+- Express.js – Backend server and REST APIs
+- SQLite – Database
+- Better-SQLite3 – Database connectivity
+- JWT – User authentication
+- bcrypt – Password hashing
+- Socket.IO – Real-time communication
 
-TaskBoardPro follows a client-server architecture.
+**Testing:**
+- Jest
+- Supertest
 
-- **Frontend:** HTML, CSS and JavaScript are used to create the user interface.
-- **Backend:** Node.js and Express.js handle server-side logic and API requests.
-- **Database:** SQLite with Better-SQLite3 is used to store application data.
-- **API Communication:** The frontend communicates with the backend through REST APIs using HTTP requests and JSON.
-- **Authentication:** JWT is used for authentication and bcrypt is used for password hashing.
-- **Task Ordering:** Integer-based task positions are maintained and updated using database transactions when tasks are reordered or moved between columns.
-
-For more details, refer to `TASK_ORDERING_APPROACH.md`.
-
-## 4. Features Covered
+## 3. Main Features
 
 - User Registration and Login
 - Secure Password Hashing
@@ -54,7 +48,7 @@ For more details, refer to `TASK_ORDERING_APPROACH.md`.
 - Responsive User Interface
 - Dark Mode
 
-## 5. Project Screenshots
+## 4. Project Screenshots
 
 ### Homepage
 ![TaskBoardPro Homepage](homepage.png)
@@ -71,7 +65,7 @@ For more details, refer to `TASK_ORDERING_APPROACH.md`.
 ### Register Page
 ![TaskBoardPro Register](register.png)
 
-## 6. Project Structure
+## 5. Project Structure
 
 ```text
 TaskBoardPro/
@@ -103,7 +97,7 @@ TaskBoardPro/
 └── README.md
 ```
 
-## 7. How to Run This Project?
+## 6. Installation and Setup
 
 ### Prerequisites
 
@@ -111,7 +105,7 @@ TaskBoardPro/
 - Visual Studio Code
 - npm
 
-### Installation and Setup
+### Installation Steps
 
 1. Open the TaskBoardPro project folder in Visual Studio Code.
 2. Open the terminal.
@@ -121,20 +115,14 @@ TaskBoardPro/
 npm install
 ```
 
-4. Configure the environment variables in the `.env` file.
+4. Configure the environment variables in the `.env` file, including `JWT_SECRET`.
 5. Start the server:
 
 ```bash
 npm start
 ```
 
-6. To insert demo data into a fresh database, run:
-
-```bash
-node server/seed.js
-```
-
-7. Open the application in your browser:
+6. Open the application in your browser:
 
 ```text
 http://localhost:5000
@@ -142,26 +130,30 @@ http://localhost:5000
 
 ### Demo Login Credentials
 
-**Owner**
-
+**Owner Account**
 - Email: `owner@example.com`
 - Password: `Demo@12345`
 
-**Member**
-
+**Member Account**
 - Email: `member@example.com`
 - Password: `Demo@12345`
 
-## 8. Database
+To insert demo data into a fresh database, run:
 
-TaskBoardPro uses SQLite with Better-SQLite3 for storing application data.
+```bash
+node server/seed.js
+```
+
+## 7. Database
+
+TaskBoardPro uses SQLite with Better-SQLite3 to store application data.
 
 The database schema is defined in `server/schema.sql`.
 
 The project includes two seed files:
 
 - `server/seed.js` – Inserts demo users, a sample board, columns and tasks using JavaScript.
-- `server/seed.sql` – Contains SQL statements for inserting demo users, a sample board, board members, columns and 8 sample tasks.
+- `server/seed.sql` – Contains SQL statements for inserting demo users, a sample board, board members, columns and sample tasks.
 
 The database contains the following tables:
 
@@ -175,23 +167,46 @@ The database contains the following tables:
 - Checklist Items
 - Activity Logs
 
-## 9. Real-Time Collaboration
+## 8. API Documentation
+
+TaskBoardPro uses REST APIs to communicate between the frontend and backend.
+
+The APIs support:
+
+- User registration and login
+- User authentication
+- Board management
+- Board member management
+- Column management
+- Task management
+- Task comments
+- Task checklists
+- Activity logs
+- Dashboard and board statistics
+
+Detailed API endpoints, request formats and response examples are available in:
+
+[API_DOCUMENTATION.md](API_DOCUMENTATION.md)
+
+## 9. Task Ordering Approach
+
+Tasks are organised using a position value within each Kanban column.
+
+Users can drag and drop tasks within the same column or move them between columns. The updated position is sent to the backend and saved in the SQLite database.
+
+Detailed information is available in:
+
+[TASK_ORDERING_APPROACH.md](TASK_ORDERING_APPROACH.md)
+
+## 10. Real-Time Collaboration
 
 TaskBoardPro uses Socket.IO to provide real-time updates.
 
-When a team member creates or updates a task, other connected members can see the changes without refreshing the page.
+When a team member creates or updates a task, other connected members can receive updates without manually refreshing the page.
 
-## 10. Security
+## 11. Testing
 
-- Password hashing using bcrypt.
-- JWT-based authentication.
-- Protected API routes.
-- Board membership and role-based access.
-- Parameterized database queries.
-
-## 11. API Testing
-
-TaskBoardPro uses Jest and Supertest for automated API testing.
+The project uses Jest and Supertest for automated backend API testing.
 
 ### Testing Tools
 
@@ -232,8 +247,38 @@ The following API endpoints are tested:
 - Failed Tests: 0
 - Testing Status: Successful
 
-## 12. Conclusion
+## 12. Demo Credentials
+
+Use the following credentials to explore the application:
+
+**Owner Account**
+- Email: `owner@example.com`
+- Password: `Demo@12345`
+
+**Member Account**
+- Email: `member@example.com`
+- Password: `Demo@12345`
+
+## 13. Live Deployment
+
+TaskBoardPro is deployed using Render.
+
+**Live Website:**  
+https://taskboardpro-ed5h.onrender.com/
+
+**GitHub Repository:**  
+https://github.com/ks2450732-ops/TaskBoardPro
+
+## 14. Security
+
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected API routes.
+- Board membership and role-based access.
+- Parameterized database queries.
+
+## 15. Conclusion
 
 TaskBoardPro provides an organised and collaborative platform for managing tasks and tracking project progress.
 
-The project helped develop practical knowledge of frontend development, backend development, database management, API integration and real-time communication.
+This project helped develop practical knowledge of frontend development, backend development, database management, REST API integration, authentication, testing, deployment, and real-time communication.
